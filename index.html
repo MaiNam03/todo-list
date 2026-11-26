@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>My To-Do List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <p class="eyebrow">A little more focus</p>
+    <h1>My to-do list</h1>
+    <p class="subtitle">Make space for what matters today.</p>
+
+    <section class="panel" aria-label="To-do list">
+      <form class="add-form" id="task-form">
+        <input id="task-input" type="text" placeholder="What needs to get done?" aria-label="New task" maxlength="200" autocomplete="off" required>
+        <button type="submit">Add task</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter" type="button" data-filter="completed" aria-pressed="false">Done</button>
+        </div>
+        <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <p id="empty-message">Nothing on your list yet. Add a task to get started.</p>
+      </div>
+
+      <footer class="footer">
+        <span id="task-count"><strong>0 tasks left</strong></span>
+        <span>Small steps add up.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
